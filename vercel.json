@@ -1,5 +1,7 @@
 {
   "rewrites": [
+    { "source": "/valet", "destination": "/valet.html" },
+    { "source": "/revenue", "destination": "/revenue.html" },
     { "source": "/privacy", "destination": "/privacy.html" },
     { "source": "/terms", "destination": "/terms.html" }
   ]
