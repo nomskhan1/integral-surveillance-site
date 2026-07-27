@@ -4,219 +4,419 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Integral Surveillance Solutions — Parking Management Software</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com"/>
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet"/>
   <style>
     *{box-sizing:border-box;margin:0;padding:0;}
-    :root{--navy:#1B2330;--gold:#C9A227;--gold-light:#E4C75F;--gray-50:#F8F8F6;--gray-100:#F0EFEA;--gray-200:#E0DFDA;--gray-400:#9B9A95;--gray-600:#5A5955;--gray-900:#1A1A18;--white:#FFFFFF;--radius:10px;}
+    :root{
+      --blue-900:#0A1628;
+      --blue-800:#0F2240;
+      --blue-700:#163560;
+      --blue-600:#1E4D8C;
+      --blue-500:#2563B0;
+      --blue-400:#3B7DD8;
+      --blue-100:#DBEAFE;
+      --blue-50:#EFF6FF;
+      --gold:#C9A227;
+      --gold-light:#E4C75F;
+      --gray-900:#111827;
+      --gray-700:#374151;
+      --gray-500:#6B7280;
+      --gray-300:#D1D5DB;
+      --gray-100:#F3F4F6;
+      --gray-50:#F9FAFB;
+      --white:#FFFFFF;
+      --radius:10px;
+    }
     html{scroll-behavior:smooth;}
     body{font-family:'Inter',sans-serif;background:var(--white);color:var(--gray-900);line-height:1.6;}
     a{text-decoration:none;color:inherit;}
-    nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,0.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--gray-200);padding:0 40px;display:flex;align-items:center;justify-content:space-between;height:64px;}
-    .nav-brand-text{font-family:'Oswald',sans-serif;font-size:16px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--navy);}
-    .nav-brand-sub{font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:var(--gray-400);}
-    .nav-links{display:flex;align-items:center;gap:32px;}
-    .nav-links a{font-size:14px;color:var(--gray-600);font-weight:500;}
-    .nav-cta{background:var(--navy);color:var(--white);padding:10px 22px;border-radius:var(--radius);font-size:14px;font-weight:500;}
-    .hero{padding:100px 40px 80px;max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
-    .hero-eyebrow{font-size:12px;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:16px;}
-    .hero h1{font-family:'Oswald',sans-serif;font-size:52px;font-weight:700;line-height:1.1;letter-spacing:0.01em;text-transform:uppercase;color:var(--navy);margin-bottom:20px;}
-    .hero h1 span{color:var(--gold);}
-    .hero-desc{font-size:17px;color:var(--gray-600);line-height:1.7;margin-bottom:36px;}
+
+    /* NAV */
+    nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,0.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--gray-300);padding:0 48px;display:flex;align-items:center;justify-content:space-between;height:68px;}
+    .nav-logo{display:flex;align-items:center;gap:12px;}
+    .nav-logo-icon{width:36px;height:36px;background:var(--blue-600);border-radius:8px;display:flex;align-items:center;justify-content:center;}
+    .nav-logo-icon svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2;}
+    .nav-brand{font-family:'Oswald',sans-serif;font-size:15px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--blue-800);}
+    .nav-brand-sub{font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--gray-500);}
+    .nav-links{display:flex;align-items:center;gap:36px;}
+    .nav-links a{font-size:14px;color:var(--gray-700);font-weight:500;transition:color 0.15s;}
+    .nav-links a:hover{color:var(--blue-600);}
+    .nav-cta{background:var(--blue-600);color:var(--white);padding:10px 22px;border-radius:var(--radius);font-size:14px;font-weight:500;transition:background 0.15s;}
+    .nav-cta:hover{background:var(--blue-700);}
+
+    /* HERO */
+    .hero{background:linear-gradient(135deg,var(--blue-900) 0%,var(--blue-700) 100%);padding:100px 48px 90px;position:relative;overflow:hidden;}
+    .hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");}
+    .hero-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;position:relative;}
+    .hero-eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.15);border-radius:20px;padding:6px 14px;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.8);margin-bottom:24px;}
+    .hero h1{font-family:'Oswald',sans-serif;font-size:54px;font-weight:700;line-height:1.08;letter-spacing:0.01em;text-transform:uppercase;color:var(--white);margin-bottom:24px;}
+    .hero h1 em{color:var(--gold-light);font-style:normal;}
+    .hero-desc{font-size:18px;color:rgba(255,255,255,0.75);line-height:1.7;margin-bottom:40px;max-width:460px;}
     .hero-actions{display:flex;gap:14px;flex-wrap:wrap;}
-    .btn-primary{background:var(--navy);color:var(--white);padding:14px 28px;border-radius:var(--radius);font-size:15px;font-weight:500;}
-    .btn-ghost{border:1.5px solid var(--gray-200);color:var(--gray-600);padding:14px 28px;border-radius:var(--radius);font-size:15px;font-weight:500;}
-    .hero-visual{background:var(--gray-50);border:1px solid var(--gray-200);border-radius:16px;padding:32px;display:flex;flex-direction:column;gap:12px;}
-    .hero-card{background:var(--white);border:1px solid var(--gray-200);border-radius:10px;padding:16px 20px;display:flex;align-items:center;gap:16px;}
-    .hero-card-icon{width:40px;height:40px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
-    .hero-card-title{font-weight:600;font-size:14px;color:var(--navy);margin-bottom:2px;}
-    .hero-card-sub{font-size:12px;color:var(--gray-400);}
-    .hero-card-badge{margin-left:auto;font-size:11px;font-weight:600;padding:4px 10px;border-radius:20px;}
-    .badge-live{background:#DCFCE7;color:#166534;}
-    .badge-active{background:#FEF9C3;color:#854D0E;}
-    .section-divider{height:1px;background:var(--gray-200);margin:0 40px;}
-    .stats{padding:60px 40px;max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:32px;}
-    .stat-num{font-family:'Oswald',sans-serif;font-size:40px;font-weight:700;color:var(--navy);}
-    .stat-label{font-size:13px;color:var(--gray-400);margin-top:4px;letter-spacing:0.04em;text-transform:uppercase;}
-    .products{padding:80px 40px;background:var(--gray-50);}
-    .products-inner{max-width:1100px;margin:0 auto;}
-    .section-label{font-size:12px;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:12px;text-align:center;}
-    .section-title{font-family:'Oswald',sans-serif;font-size:38px;font-weight:700;text-transform:uppercase;color:var(--navy);text-align:center;margin-bottom:8px;}
-    .section-sub{font-size:16px;color:var(--gray-400);text-align:center;margin-bottom:60px;}
-    .products-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
-    .product-card{background:var(--white);border:1px solid var(--gray-200);border-radius:16px;padding:40px;}
-    .product-icon{width:52px;height:52px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:24px;}
-    .product-card h3{font-family:'Oswald',sans-serif;font-size:24px;font-weight:700;text-transform:uppercase;color:var(--navy);margin-bottom:8px;}
-    .product-card p{font-size:15px;color:var(--gray-600);line-height:1.7;margin-bottom:28px;}
-    .feature-list{list-style:none;display:flex;flex-direction:column;gap:10px;margin-bottom:32px;}
-    .feature-list li{font-size:14px;color:var(--gray-600);display:flex;align-items:center;gap:10px;}
-    .feature-list li::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--gold);flex-shrink:0;}
-    .product-link{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--navy);border-bottom:1.5px solid var(--gold);padding-bottom:2px;}
-    .how{padding:80px 40px;max-width:1100px;margin:0 auto;}
-    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:60px;}
-    .step{text-align:center;padding:32px 24px;}
-    .step-num{font-family:'Oswald',sans-serif;font-size:48px;font-weight:700;color:var(--gray-200);line-height:1;margin-bottom:16px;}
-    .step h4{font-weight:600;font-size:16px;color:var(--navy);margin-bottom:8px;}
-    .step p{font-size:14px;color:var(--gray-400);line-height:1.7;}
-    .cta-section{padding:80px 40px;background:var(--navy);text-align:center;}
-    .cta-section .section-label{color:var(--gold-light);}
-    .cta-section h2{font-family:'Oswald',sans-serif;font-size:40px;font-weight:700;text-transform:uppercase;color:var(--white);margin-bottom:16px;}
-    .cta-section p{font-size:16px;color:rgba(255,255,255,0.6);margin-bottom:40px;max-width:500px;margin-left:auto;margin-right:auto;}
+    .btn-gold{background:var(--gold);color:var(--blue-900);padding:14px 28px;border-radius:var(--radius);font-size:15px;font-weight:600;transition:background 0.15s;}
+    .btn-gold:hover{background:var(--gold-light);}
+    .btn-outline{border:1.5px solid rgba(255,255,255,0.3);color:var(--white);padding:14px 28px;border-radius:var(--radius);font-size:15px;font-weight:500;transition:border-color 0.15s;}
+    .btn-outline:hover{border-color:rgba(255,255,255,0.6);}
+
+    /* Hero visual */
+    .hero-visual{display:flex;flex-direction:column;gap:16px;}
+    .hero-app-card{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:16px;padding:24px;backdrop-filter:blur(8px);}
+    .hero-app-header{display:flex;align-items:center;gap:14px;margin-bottom:16px;}
+    .hero-app-icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;}
+    .hero-app-icon.valet{background:rgba(99,102,241,0.2);}
+    .hero-app-icon.revenue{background:rgba(245,158,11,0.2);}
+    .hero-app-title{font-weight:600;font-size:16px;color:var(--white);}
+    .hero-app-sub{font-size:12px;color:rgba(255,255,255,0.5);}
+    .hero-app-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+    .hero-stat{text-align:center;}
+    .hero-stat-num{font-family:'Oswald',sans-serif;font-size:22px;font-weight:600;color:var(--gold-light);}
+    .hero-stat-label{font-size:11px;color:rgba(255,255,255,0.45);margin-top:2px;}
+
+    /* TRUST BAR */
+    .trust-bar{background:var(--gray-50);border-bottom:1px solid var(--gray-300);padding:20px 48px;}
+    .trust-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:48px;justify-content:center;flex-wrap:wrap;}
+    .trust-item{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--gray-500);font-weight:500;}
+    .trust-icon{width:20px;height:20px;color:var(--blue-500);}
+
+    /* PRODUCTS */
+    .products{padding:90px 48px;max-width:1100px;margin:0 auto;}
+    .section-eyebrow{font-size:12px;letter-spacing:0.15em;text-transform:uppercase;color:var(--blue-500);font-weight:600;margin-bottom:12px;text-align:center;}
+    .section-title{font-family:'Oswald',sans-serif;font-size:40px;font-weight:700;text-transform:uppercase;color:var(--blue-900);text-align:center;margin-bottom:12px;}
+    .section-sub{font-size:17px;color:var(--gray-500);text-align:center;margin-bottom:60px;max-width:540px;margin-left:auto;margin-right:auto;}
+    .products-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;}
+    .product-card{background:var(--white);border:1px solid var(--gray-300);border-radius:20px;overflow:hidden;transition:box-shadow 0.2s,transform 0.2s;}
+    .product-card:hover{box-shadow:0 12px 40px rgba(30,77,140,0.12);transform:translateY(-2px);}
+    .product-card-header{padding:32px 32px 0;}
+    .product-card-icon-wrap{width:56px;height:56px;border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:20px;}
+    .product-card-icon-wrap.valet{background:var(--blue-50);}
+    .product-card-icon-wrap.revenue{background:#FFF7ED;}
+    .product-card-icon-wrap svg{width:28px;height:28px;}
+    .product-card h3{font-family:'Oswald',sans-serif;font-size:26px;font-weight:700;text-transform:uppercase;color:var(--blue-900);margin-bottom:10px;}
+    .product-card p{font-size:15px;color:var(--gray-500);line-height:1.7;margin-bottom:24px;}
+    .product-features{list-style:none;display:flex;flex-direction:column;gap:10px;padding:0 32px;}
+    .product-features li{font-size:14px;color:var(--gray-700);display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid var(--gray-100);}
+    .product-features li:last-child{border-bottom:none;}
+    .feature-check{width:18px;height:18px;background:var(--blue-100);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;}
+    .feature-check svg{width:10px;height:10px;stroke:var(--blue-600);stroke-width:2.5;}
+    .product-card-footer{padding:24px 32px 32px;}
+    .product-link{display:inline-flex;align-items:center;gap:8px;background:var(--blue-600);color:var(--white);padding:12px 22px;border-radius:var(--radius);font-size:14px;font-weight:500;transition:background 0.15s;}
+    .product-link:hover{background:var(--blue-700);}
+    .product-link svg{width:16px;height:16px;stroke:currentColor;stroke-width:2;}
+
+    /* HOW IT WORKS */
+    .how{background:var(--blue-900);padding:90px 48px;}
+    .how-inner{max-width:1100px;margin:0 auto;}
+    .how .section-title{color:var(--white);}
+    .how .section-sub{color:rgba(255,255,255,0.55);}
+    .how .section-eyebrow{color:var(--gold-light);}
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:60px;position:relative;}
+    .steps::before{content:'';position:absolute;top:36px;left:calc(16.67% + 36px);right:calc(16.67% + 36px);height:1px;background:rgba(255,255,255,0.1);}
+    .step{text-align:center;padding:0 24px;}
+    .step-num-wrap{width:72px;height:72px;border-radius:50%;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.12);display:flex;align-items:center;justify-content:center;margin:0 auto 24px;}
+    .step-icon{width:32px;height:32px;stroke:var(--gold-light);stroke-width:1.5;fill:none;}
+    .step h4{font-weight:600;font-size:17px;color:var(--white);margin-bottom:10px;}
+    .step p{font-size:14px;color:rgba(255,255,255,0.5);line-height:1.7;}
+
+    /* FEATURES GRID */
+    .features{padding:90px 48px;background:var(--gray-50);}
+    .features-inner{max-width:1100px;margin:0 auto;}
+    .features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:60px;}
+    .feat-card{background:var(--white);border:1px solid var(--gray-300);border-radius:14px;padding:28px;}
+    .feat-icon{width:44px;height:44px;border-radius:10px;background:var(--blue-50);display:flex;align-items:center;justify-content:center;margin-bottom:16px;}
+    .feat-icon svg{width:22px;height:22px;stroke:var(--blue-600);stroke-width:1.8;fill:none;}
+    .feat-card h4{font-weight:600;font-size:15px;color:var(--blue-900);margin-bottom:8px;}
+    .feat-card p{font-size:13px;color:var(--gray-500);line-height:1.6;}
+
+    /* CTA */
+    .cta{padding:90px 48px;background:var(--blue-600);text-align:center;}
+    .cta h2{font-family:'Oswald',sans-serif;font-size:44px;font-weight:700;text-transform:uppercase;color:var(--white);margin-bottom:16px;}
+    .cta p{font-size:17px;color:rgba(255,255,255,0.7);margin-bottom:44px;max-width:480px;margin-left:auto;margin-right:auto;}
     .cta-actions{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
-    .btn-gold{background:var(--gold);color:var(--navy);padding:14px 32px;border-radius:var(--radius);font-size:15px;font-weight:600;}
-    .btn-outline-white{border:1.5px solid rgba(255,255,255,0.3);color:var(--white);padding:14px 32px;border-radius:var(--radius);font-size:15px;font-weight:500;}
-    footer{background:var(--gray-50);border-top:1px solid var(--gray-200);padding:40px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;}
-    .footer-brand{font-family:'Oswald',sans-serif;font-size:14px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--navy);}
-    .footer-links{display:flex;gap:24px;}
-    .footer-links a{font-size:13px;color:var(--gray-400);}
-    .footer-copy{font-size:12px;color:var(--gray-400);}
-    @media(max-width:768px){nav{padding:0 20px;}.nav-links{display:none;}.hero{grid-template-columns:1fr;padding:60px 20px 40px;}.hero h1{font-size:36px;}.hero-visual{display:none;}.stats{grid-template-columns:1fr 1fr;padding:40px 20px;}.products{padding:60px 20px;}.products-grid{grid-template-columns:1fr;}.how{padding:60px 20px;}.steps{grid-template-columns:1fr;}.cta-section{padding:60px 20px;}footer{padding:24px 20px;flex-direction:column;text-align:center;}}
+    .btn-white{background:var(--white);color:var(--blue-700);padding:14px 32px;border-radius:var(--radius);font-size:15px;font-weight:600;}
+    .btn-outline-white{border:1.5px solid rgba(255,255,255,0.4);color:var(--white);padding:14px 32px;border-radius:var(--radius);font-size:15px;font-weight:500;}
+
+    /* FOOTER */
+    footer{background:var(--blue-900);padding:48px;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;}
+    .footer-brand .nav-brand{color:var(--white);}
+    .footer-brand .nav-brand-sub{color:rgba(255,255,255,0.4);}
+    .footer-desc{font-size:13px;color:rgba(255,255,255,0.4);margin-top:12px;line-height:1.7;max-width:260px;}
+    .footer-col h5{font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.4);font-weight:600;margin-bottom:16px;}
+    .footer-col a{display:block;font-size:14px;color:rgba(255,255,255,0.65);margin-bottom:10px;transition:color 0.15s;}
+    .footer-col a:hover{color:var(--white);}
+    .footer-bottom{background:var(--blue-900);border-top:1px solid rgba(255,255,255,0.08);padding:20px 48px;display:flex;justify-content:space-between;align-items:center;}
+    .footer-copy{font-size:12px;color:rgba(255,255,255,0.3);}
+
+    @media(max-width:900px){
+      nav{padding:0 24px;}.nav-links{display:none;}
+      .hero{padding:60px 24px;}.hero-inner{grid-template-columns:1fr;gap:40px;}.hero h1{font-size:38px;}.hero-visual{display:none;}
+      .trust-bar{padding:16px 24px;}.trust-inner{gap:24px;}
+      .products{padding:60px 24px;}.products-grid{grid-template-columns:1fr;}
+      .how{padding:60px 24px;}.steps{grid-template-columns:1fr;}.steps::before{display:none;}
+      .features{padding:60px 24px;}.features-grid{grid-template-columns:1fr 1fr;}
+      .cta{padding:60px 24px;}
+      footer{grid-template-columns:1fr 1fr;padding:40px 24px;}
+      .footer-bottom{padding:16px 24px;flex-direction:column;gap:8px;text-align:center;}
+    }
   </style>
 </head>
 <body>
 
 <nav>
-  <a href="/">
-    <div class="nav-brand-text">Integral Surveillance</div>
-    <div class="nav-brand-sub">Solutions LLC</div>
+  <a href="/" class="nav-logo">
+    <div class="nav-logo-icon">
+      <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+    </div>
+    <div>
+      <div class="nav-brand">Integral Surveillance</div>
+      <div class="nav-brand-sub">Solutions LLC</div>
+    </div>
   </a>
   <div class="nav-links">
     <a href="/valet">Integral Valet</a>
     <a href="/revenue">Integral Revenue</a>
+    <a href="#how">How it works</a>
     <a href="#contact">Contact</a>
     <a href="https://valet.integralsurveillancellc.com" class="nav-cta">Sign in</a>
   </div>
 </nav>
 
 <section class="hero">
-  <div>
-    <div class="hero-eyebrow">Parking Management Software</div>
-    <h1>Smarter parking.<br/><span>Better revenue.</span></h1>
-    <p class="hero-desc">Cloud-based software for valet operations and parking garages. Check vehicles in, track revenue, manage staff, and delight residents — all from one platform.</p>
-    <div class="hero-actions">
-      <a href="#contact" class="btn-primary">Get started</a>
-      <a href="#products" class="btn-ghost">See products</a>
-    </div>
-  </div>
-  <div class="hero-visual">
-    <div style="font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:var(--gray-400);margin-bottom:4px;">Live dashboard</div>
-    <div class="hero-card">
-      <div class="hero-card-icon" style="background:#EEF2FF;">🚗</div>
-      <div>
-        <div class="hero-card-title">Integral Valet</div>
-        <div class="hero-card-sub">Vehicle queue · Car wash · Monthly parkers</div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-eyebrow">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Parking Management Software
       </div>
-      <span class="hero-card-badge badge-live">Live</span>
-    </div>
-    <div class="hero-card">
-      <div class="hero-card-icon" style="background:#FFF7ED;">💳</div>
-      <div>
-        <div class="hero-card-title">Integral Revenue</div>
-        <div class="hero-card-sub">Tickets · Payments · Shift reports</div>
+      <h1>Modern software for<br/><em>modern garages</em></h1>
+      <p class="hero-desc">Cloud-based parking management for valet operations and revenue tracking. Give your team the tools to work faster, serve residents better, and grow revenue — from any device.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-gold">Get started today</a>
+        <a href="#products" class="btn-outline">See our products</a>
       </div>
-      <span class="hero-card-badge badge-active">Active</span>
     </div>
-    <div style="border-top:1px solid var(--gray-200);padding-top:16px;display:flex;justify-content:space-between;">
-      <div style="text-align:center;"><div style="font-family:'Oswald',sans-serif;font-size:22px;font-weight:700;color:var(--navy);">312</div><div style="font-size:11px;color:var(--gray-400);">Monthly parkers</div></div>
-      <div style="text-align:center;"><div style="font-family:'Oswald',sans-serif;font-size:22px;font-weight:700;color:var(--navy);">11</div><div style="font-size:11px;color:var(--gray-400);">Garages</div></div>
-      <div style="text-align:center;"><div style="font-family:'Oswald',sans-serif;font-size:22px;font-weight:700;color:var(--gold);">$8,240</div><div style="font-size:11px;color:var(--gray-400);">Today's revenue</div></div>
+    <div class="hero-visual">
+      <div class="hero-app-card">
+        <div class="hero-app-header">
+          <div class="hero-app-icon valet">
+            <svg width="24" height="24" fill="none" stroke="rgba(99,102,241,0.9)" stroke-width="1.8" viewBox="0 0 24 24"><path d="M5 17H3a2 2 0 01-2-2V5a2 2 0 012-2h11a2 2 0 012 2v3"/><rect x="9" y="11" width="14" height="10" rx="2"/><circle cx="12" cy="16" r="1"/></svg>
+          </div>
+          <div>
+            <div class="hero-app-title">Integral Valet</div>
+            <div class="hero-app-sub">Live queue · 4 vehicles waiting</div>
+          </div>
+        </div>
+        <div class="hero-app-stats">
+          <div class="hero-stat"><div class="hero-stat-num">312</div><div class="hero-stat-label">Monthly parkers</div></div>
+          <div class="hero-stat"><div class="hero-stat-num">18</div><div class="hero-stat-label">Washes today</div></div>
+          <div class="hero-stat"><div class="hero-stat-num">4</div><div class="hero-stat-label">Waiting</div></div>
+        </div>
+      </div>
+      <div class="hero-app-card">
+        <div class="hero-app-header">
+          <div class="hero-app-icon revenue">
+            <svg width="24" height="24" fill="none" stroke="rgba(245,158,11,0.9)" stroke-width="1.8" viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+          </div>
+          <div>
+            <div class="hero-app-title">Integral Revenue</div>
+            <div class="hero-app-sub">Active tickets · Today's report</div>
+          </div>
+        </div>
+        <div class="hero-app-stats">
+          <div class="hero-stat"><div class="hero-stat-num">29</div><div class="hero-stat-label">Parked now</div></div>
+          <div class="hero-stat"><div class="hero-stat-num">$3,840</div><div class="hero-stat-label">Today</div></div>
+          <div class="hero-stat"><div class="hero-stat-num">11</div><div class="hero-stat-label">Garages</div></div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
-<div class="section-divider"></div>
-
-<div class="stats">
-  <div><div class="stat-num">20+</div><div class="stat-label">Garages served</div></div>
-  <div><div class="stat-num">3,000+</div><div class="stat-label">Monthly parkers</div></div>
-  <div><div class="stat-num">99.9%</div><div class="stat-label">Uptime</div></div>
-  <div><div class="stat-num">24/7</div><div class="stat-label">Cloud access</div></div>
+<div class="trust-bar">
+  <div class="trust-inner">
+    <div class="trust-item">
+      <svg class="trust-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      Secure cloud hosting
+    </div>
+    <div class="trust-item">
+      <svg class="trust-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      99.9% uptime
+    </div>
+    <div class="trust-item">
+      <svg class="trust-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+      Works on any device
+    </div>
+    <div class="trust-item">
+      <svg class="trust-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+      20+ garages served
+    </div>
+    <div class="trust-item">
+      <svg class="trust-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      Live 24/7
+    </div>
+  </div>
 </div>
 
-<div class="section-divider"></div>
-
 <section class="products" id="products">
-  <div class="products-inner">
-    <div class="section-label">Our products</div>
-    <h2 class="section-title">Two tools. One platform.</h2>
-    <p class="section-sub">Purpose-built for valet operations and parking garages.</p>
-    <div class="products-grid">
-      <div class="product-card">
-        <div class="product-icon" style="background:#EEF2FF;">🚗</div>
+  <div class="section-eyebrow">Our products</div>
+  <h2 class="section-title">Two platforms. One system.</h2>
+  <p class="section-sub">Purpose-built software for valet operations and parking garage revenue management.</p>
+  <div class="products-grid">
+    <div class="product-card">
+      <div class="product-card-header">
+        <div class="product-card-icon-wrap valet">
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--blue-600)" stroke-width="1.8"><path d="M5 17H3a2 2 0 01-2-2V5a2 2 0 012-2h11a2 2 0 012 2v3"/><rect x="9" y="11" width="14" height="10" rx="2"/><circle cx="12" cy="16" r="1"/></svg>
+        </div>
         <h3>Integral Valet</h3>
-        <p>A complete valet management system for residential and commercial properties. From vehicle check-in to car wash scheduling, everything your team needs in one place.</p>
-        <ul class="feature-list">
-          <li>Digital pickup queue with sound alerts</li>
-          <li>Monthly parker management with decal tracking</li>
-          <li>Car wash scheduling and completion logging</li>
-          <li>Guest QR self-request flow</li>
-          <li>Per-building branding and logos</li>
-          <li>iOS and Android mobile apps</li>
-        </ul>
-        <a href="/valet" class="product-link">Learn more →</a>
+        <p>A complete digital valet management platform for residential and commercial properties. Everything from vehicle check-in to car wash scheduling, built for your team.</p>
       </div>
-      <div class="product-card">
-        <div class="product-icon" style="background:#FFF7ED;">💳</div>
+      <ul class="product-features">
+        <li><div class="feature-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>Real-time pickup queue with sound alerts</li>
+        <li><div class="feature-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>Monthly parker management and decal tracking</li>
+        <li><div class="feature-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>Car wash scheduling with completion reports</li>
+        <li><div class="feature-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>Guest QR self-request with scheduling</li>
+        <li><div class="feature-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>Vehicle photos and pre-existing damage capture</li>
+        <li><div class="feature-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>iOS and Android mobile apps</li>
+      </ul>
+      <div class="product-card-footer">
+        <a href="/valet" class="product-link">Learn more <svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-card-header">
+        <div class="product-card-icon-wrap revenue">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="1.8"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+        </div>
         <h3>Integral Revenue</h3>
-        <p>A powerful revenue tracking and payment system for parking garages. Process payments, manage shifts, issue N/C vouchers, and receive automated daily reports.</p>
-        <ul class="feature-list">
-          <li>Ticket check-in and check-out with QR scanning</li>
-          <li>Square Terminal credit card integration</li>
-          <li>N/C voucher validation with photo capture</li>
-          <li>Automated daily revenue email reports</li>
-          <li>Multi-garage admin management</li>
-          <li>SMS ticket confirmation via Twilio</li>
-        </ul>
-        <a href="/revenue" class="product-link">Learn more →</a>
+        <p>A powerful revenue tracking and payment platform for parking garages. Process payments, manage shifts, issue no-charge vouchers, and get automated nightly reports.</p>
+      </div>
+      <ul class="product-features">
+        <li><div class="feature-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>QR ticket check-in and checkout</li>
+        <li><div class="feature-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>Integrated credit card terminal payments</li>
+        <li><div class="feature-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>N/C voucher validation with photo capture</li>
+        <li><div class="feature-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>Automated branded daily revenue reports</li>
+        <li><div class="feature-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>Multi-garage admin management</li>
+        <li><div class="feature-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>SMS ticket confirmation for customers</li>
+      </ul>
+      <div class="product-card-footer">
+        <a href="/revenue" class="product-link">Learn more <svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
       </div>
     </div>
   </div>
 </section>
 
-<section class="how">
-  <div class="section-label" style="text-align:center;">How it works</div>
-  <h2 class="section-title">Up and running in days</h2>
-  <div class="steps">
-    <div class="step">
-      <div class="step-num">01</div>
-      <h4>We set up your account</h4>
-      <p>We configure your garages, create staff accounts, and customize branding with your logo — no IT required.</p>
-    </div>
-    <div class="step">
-      <div class="step-num">02</div>
-      <h4>Your team logs in</h4>
-      <p>Staff access the web app from any device. No downloads required for browser use — native mobile apps available for valet staff.</p>
-    </div>
-    <div class="step">
-      <div class="step-num">03</div>
-      <h4>Reports come to you</h4>
-      <p>Every night at 11:55pm, your inbox receives a detailed revenue report for each garage — branded with your logo.</p>
+<section class="how" id="how">
+  <div class="how-inner">
+    <div class="section-eyebrow">How it works</div>
+    <h2 class="section-title">Live in 48 hours</h2>
+    <p class="section-sub">We handle the setup so your team can focus on what matters.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num-wrap">
+          <svg class="step-icon" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+        </div>
+        <h4>We configure your account</h4>
+        <p>We set up your garages, create staff accounts, and add your branding — no technical knowledge required.</p>
+      </div>
+      <div class="step">
+        <div class="step-num-wrap">
+          <svg class="step-icon" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+        </div>
+        <h4>Your team logs in</h4>
+        <p>Staff access the platform from any browser or mobile device. Role-based access means everyone sees exactly what they need.</p>
+      </div>
+      <div class="step">
+        <div class="step-num-wrap">
+          <svg class="step-icon" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        </div>
+        <h4>Reports arrive nightly</h4>
+        <p>Every night at 11:55pm, each client receives a detailed revenue report for their garage — branded with their logo.</p>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="cta-section" id="contact">
-  <div class="section-label">Get started today</div>
+<section class="features">
+  <div class="features-inner">
+    <div class="section-eyebrow">Built for operations</div>
+    <h2 class="section-title">Everything you need</h2>
+    <p class="section-sub">Designed from the ground up for parking professionals.</p>
+    <div class="features-grid">
+      <div class="feat-card">
+        <div class="feat-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <h4>Role-based access</h4>
+        <p>Super Admin, Admin, Manager, Staff, and Guest roles. Everyone sees exactly what they need — nothing more.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon"><svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div>
+        <h4>Credit card payments</h4>
+        <p>Integrated card terminal. Staff tap Charge — the terminal activates automatically. No switching apps.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
+        <h4>Automated reports</h4>
+        <p>Nightly revenue emails delivered to each client — in PDF and spreadsheet format, branded with their logo.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon"><svg viewBox="0 0 24 24"><path d="M23 7l-7 5-7-5"/><path d="M16 21H1a2 2 0 01-2-2V7a2 2 0 012-2h20a2 2 0 012 2v12a2 2 0 01-2 2z"/></svg></div>
+        <h4>SMS confirmations</h4>
+        <p>Send customers a text with their ticket number, vehicle details, and check-in time — directly from the app.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></div>
+        <h4>Multi-garage support</h4>
+        <p>Manage multiple properties under one account. Each garage has its own staff, settings, and branded reports.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon"><svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg></div>
+        <h4>Photo documentation</h4>
+        <p>Capture vehicle and damage photos at check-in with automatic timestamps. Stored securely in the cloud.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="contact">
   <h2>Ready to modernize<br/>your parking operation?</h2>
-  <p>Contact us to set up a demo or get your garages onboarded. We typically have new clients live within 48 hours.</p>
+  <p>Contact us today to set up a demo or get your garage onboarded. Most clients are live within 48 hours.</p>
   <div class="cta-actions">
-    <a href="mailto:info@integralsurveillancellc.com" class="btn-gold">Contact us</a>
+    <a href="mailto:info@integralsurveillancellc.com" class="btn-white">Contact us</a>
     <a href="https://valet.integralsurveillancellc.com" class="btn-outline-white">Sign in to Valet</a>
     <a href="https://revenue.integralsurveillancellc.com" class="btn-outline-white">Sign in to Revenue</a>
   </div>
 </section>
 
 <footer>
-  <div class="footer-brand">Integral Surveillance Solutions LLC</div>
-  <div class="footer-links">
+  <div class="footer-brand">
+    <div class="nav-logo" style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+      <div class="nav-logo-icon"><svg viewBox="0 0 24 24" style="width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2;"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+      <div>
+        <div class="nav-brand">Integral Surveillance</div>
+        <div class="nav-brand-sub">Solutions LLC</div>
+      </div>
+    </div>
+    <p class="footer-desc">Cloud-based parking management software for residential and commercial properties. Niles, IL 60714.</p>
+  </div>
+  <div class="footer-col">
+    <h5>Products</h5>
     <a href="/valet">Integral Valet</a>
     <a href="/revenue">Integral Revenue</a>
-    <a href="/privacy">Privacy</a>
-    <a href="/terms">Terms</a>
   </div>
-  <div class="footer-copy">&copy; 2026 Integral Surveillance Solutions LLC · Niles, IL</div>
+  <div class="footer-col">
+    <h5>Sign in</h5>
+    <a href="https://valet.integralsurveillancellc.com">Valet portal</a>
+    <a href="https://revenue.integralsurveillancellc.com">Revenue portal</a>
+  </div>
+  <div class="footer-col">
+    <h5>Legal</h5>
+    <a href="/privacy">Privacy policy</a>
+    <a href="/terms">Terms of service</a>
+    <a href="/sms-consent">SMS policy</a>
+  </div>
 </footer>
+<div class="footer-bottom">
+  <span class="footer-copy">&copy; 2026 Integral Surveillance Solutions LLC. All rights reserved.</span>
+  <span class="footer-copy">773-443-6694 &nbsp;·&nbsp; info@integralsurveillancellc.com</span>
+</div>
 
 </body>
 </html>
