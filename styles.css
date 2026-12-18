@@ -133,6 +133,13 @@ figcaption strong{color:var(--navy)}
 .cta-card{background:linear-gradient(135deg,#EAF0F8 0%,#FFF4D6 100%);border:1px solid var(--line);border-radius:28px;padding:56px;display:flex;flex-wrap:wrap;gap:32px;align-items:center;justify-content:space-between}
 .cta-card>div:first-child{flex:1 1 480px;min-width:0}
 
+/* copy email */
+.copyline{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:15px;color:var(--ink);font-weight:600;user-select:all}
+.copyline>span{user-select:all;word-break:break-all}
+.copy-btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line2);background:#FFFFFF;color:var(--navy);border-radius:8px;padding:6px 10px;font-size:13px;font-weight:600;cursor:pointer;user-select:none}
+.copy-btn:hover{background:var(--soft)}
+.copy-btn svg,.copy-btn-lg svg{width:16px;height:16px}
+
 /* footer */
 .site-footer{background:#FFFFFF;border-top:1px solid var(--line);color:var(--muted)}
 .foot{display:flex;flex-wrap:wrap;gap:48px;padding-top:64px;padding-bottom:40px}
