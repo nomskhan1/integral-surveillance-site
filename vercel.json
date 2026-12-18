@@ -1,9 +1,48 @@
 {
   "rewrites": [
-    { "source": "/valet", "destination": "/valet.html" },
-    { "source": "/revenue", "destination": "/revenue.html" },
-    { "source": "/privacy", "destination": "/privacy.html" },
-    { "source": "/terms", "destination": "/terms.html" },
-    { "source": "/sms-consent", "destination": "/sms-consent.html" }
+    {
+      "source": "/valet",
+      "destination": "/valet.html"
+    },
+    {
+      "source": "/revenue",
+      "destination": "/revenue.html"
+    },
+    {
+      "source": "/privacy",
+      "destination": "/privacy.html"
+    },
+    {
+      "source": "/terms",
+      "destination": "/terms.html"
+    },
+    {
+      "source": "/sms-consent",
+      "destination": "/sms-consent.html"
+    },
+    {
+      "source": "/cameras",
+      "destination": "/cameras.html"
+    },
+    {
+      "source": "/networks",
+      "destination": "/networks.html"
+    },
+    {
+      "source": "/websites",
+      "destination": "/websites.html"
+    },
+    {
+      "source": "/work",
+      "destination": "/work.html"
+    },
+    {
+      "source": "/about",
+      "destination": "/about.html"
+    },
+    {
+      "source": "/contact",
+      "destination": "/contact.html"
+    }
   ]
 }

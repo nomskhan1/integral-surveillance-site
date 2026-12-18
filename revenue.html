@@ -1,199 +1,102 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Integral Revenue — Parking Revenue Management</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet"/>
-  <style>
-    *{box-sizing:border-box;margin:0;padding:0;}
-    :root{--blue-900:#0A1628;--blue-800:#0F2240;--blue-700:#163560;--blue-600:#1E4D8C;--blue-500:#2563B0;--blue-400:#3B7DD8;--blue-100:#DBEAFE;--blue-50:#EFF6FF;--gold:#C9A227;--gold-light:#E4C75F;--gray-900:#111827;--gray-700:#374151;--gray-500:#6B7280;--gray-300:#D1D5DB;--gray-100:#F3F4F6;--gray-50:#F9FAFB;--white:#FFFFFF;--radius:10px;}
-    html{scroll-behavior:smooth;}
-    body{font-family:'Inter',sans-serif;background:var(--white);color:var(--gray-900);line-height:1.6;}
-    a{text-decoration:none;color:inherit;}
-    nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,0.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--gray-300);padding:0 48px;display:flex;align-items:center;justify-content:space-between;height:68px;}
-    .nav-logo{display:flex;align-items:center;gap:12px;}
-    .nav-logo-icon{width:36px;height:36px;background:var(--blue-600);border-radius:8px;display:flex;align-items:center;justify-content:center;}
-    .nav-logo-icon svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2;}
-    .nav-brand{font-family:'Oswald',sans-serif;font-size:15px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--blue-800);}
-    .nav-brand-sub{font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--gray-500);}
-    .nav-links{display:flex;align-items:center;gap:36px;}
-    .nav-links a{font-size:14px;color:var(--gray-700);font-weight:500;}
-    .nav-links a.active{color:var(--blue-600);}
-    .nav-cta{background:var(--blue-600);color:var(--white);padding:10px 22px;border-radius:var(--radius);font-size:14px;font-weight:500;}
-    .hero{background:linear-gradient(135deg,var(--blue-900) 0%,var(--blue-700) 100%);padding:90px 48px;text-align:center;}
-    .hero-eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.15);border-radius:20px;padding:6px 14px;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.8);margin-bottom:24px;}
-    .hero h1{font-family:'Oswald',sans-serif;font-size:52px;font-weight:700;line-height:1.1;text-transform:uppercase;color:var(--white);margin-bottom:20px;}
-    .hero h1 em{color:var(--gold-light);font-style:normal;}
-    .hero-desc{font-size:18px;color:rgba(255,255,255,0.7);line-height:1.7;margin-bottom:40px;max-width:580px;margin-left:auto;margin-right:auto;}
-    .hero-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
-    .btn-gold{background:var(--gold);color:var(--blue-900);padding:14px 28px;border-radius:var(--radius);font-size:15px;font-weight:600;}
-    .btn-outline{border:1.5px solid rgba(255,255,255,0.3);color:var(--white);padding:14px 28px;border-radius:var(--radius);font-size:15px;font-weight:500;}
-    .features{padding:90px 48px;max-width:1100px;margin:0 auto;}
-    .section-eyebrow{font-size:12px;letter-spacing:0.15em;text-transform:uppercase;color:var(--blue-500);font-weight:600;margin-bottom:12px;text-align:center;}
-    .section-title{font-family:'Oswald',sans-serif;font-size:40px;font-weight:700;text-transform:uppercase;color:var(--blue-900);text-align:center;margin-bottom:48px;}
-    .features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
-    .feat-card{background:var(--white);border:1px solid var(--gray-300);border-radius:14px;padding:28px;transition:box-shadow 0.2s;}
-    .feat-card:hover{box-shadow:0 8px 24px rgba(30,77,140,0.1);}
-    .feat-icon{width:48px;height:48px;border-radius:12px;background:var(--blue-50);display:flex;align-items:center;justify-content:center;margin-bottom:16px;}
-    .feat-icon svg{width:24px;height:24px;stroke:var(--blue-600);stroke-width:1.8;fill:none;}
-    .feat-card h4{font-weight:600;font-size:16px;color:var(--blue-900);margin-bottom:8px;}
-    .feat-card p{font-size:14px;color:var(--gray-500);line-height:1.7;}
-    .report-section{padding:80px 48px;background:var(--blue-900);}
-    .report-inner{max-width:900px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
-    .report-section .section-title{color:var(--white);text-align:left;}
-    .report-section .section-eyebrow{text-align:left;color:var(--gold-light);}
-    .report-desc{font-size:16px;color:rgba(255,255,255,0.6);line-height:1.7;margin-bottom:24px;}
-    .report-list{list-style:none;display:flex;flex-direction:column;gap:12px;}
-    .report-list li{display:flex;align-items:center;gap:10px;font-size:14px;color:rgba(255,255,255,0.75);}
-    .report-check{width:20px;height:20px;border-radius:50%;background:rgba(201,162,39,0.2);border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
-    .report-check svg{width:10px;height:10px;stroke:var(--gold-light);stroke-width:2.5;}
-    .report-visual{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:16px;padding:28px;}
-    .report-bar-row{display:flex;align-items:center;gap:12px;margin-bottom:12px;}
-    .report-bar-label{font-size:12px;color:rgba(255,255,255,0.5);width:80px;flex-shrink:0;}
-    .report-bar-track{flex:1;height:8px;background:rgba(255,255,255,0.08);border-radius:4px;overflow:hidden;}
-    .report-bar-fill{height:100%;border-radius:4px;background:var(--gold);}
-    .report-bar-val{font-size:12px;color:rgba(255,255,255,0.7);font-weight:500;width:60px;text-align:right;}
-    .cta{padding:90px 48px;background:var(--blue-600);text-align:center;}
-    .cta h2{font-family:'Oswald',sans-serif;font-size:40px;font-weight:700;text-transform:uppercase;color:var(--white);margin-bottom:16px;}
-    .cta p{font-size:16px;color:rgba(255,255,255,0.7);margin-bottom:40px;}
-    .btn-white{background:var(--white);color:var(--blue-700);padding:14px 32px;border-radius:var(--radius);font-size:15px;font-weight:600;}
-    .btn-outline-white{border:1.5px solid rgba(255,255,255,0.4);color:var(--white);padding:14px 32px;border-radius:var(--radius);font-size:15px;font-weight:500;}
-    footer{background:var(--blue-900);padding:32px 48px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;}
-    .footer-brand-text{font-family:'Oswald',sans-serif;font-size:13px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--white);}
-    .footer-links{display:flex;gap:24px;}
-    .footer-links a{font-size:13px;color:rgba(255,255,255,0.45);}
-    .footer-copy{font-size:12px;color:rgba(255,255,255,0.3);}
-    @media(max-width:900px){nav{padding:0 24px;}.nav-links{display:none;}.hero{padding:60px 24px;}.hero h1{font-size:36px;}.features{padding:60px 24px;}.features-grid{grid-template-columns:1fr 1fr;}.report-section{padding:60px 24px;}.report-inner{grid-template-columns:1fr;}.cta{padding:60px 24px;}footer{padding:24px;flex-direction:column;text-align:center;}}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Integral Revenue Parking Software | Integral Surveillance Solutions</title>
+<meta name="description" content="Integral Revenue parking software: QR ticket check-in, card terminal payments, voucher validation and automated nightly revenue reports. Live within 48 hours.">
+<link rel="canonical" href="https://www.integralsurveillancellc.com/revenue">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Integral Surveillance Solutions">
+<meta property="og:title" content="Integral Revenue Parking Software | Integral Surveillance Solutions">
+<meta property="og:description" content="Integral Revenue parking software: QR ticket check-in, card terminal payments, voucher validation and automated nightly revenue reports. Live within 48 hours.">
+<meta property="og:url" content="https://www.integralsurveillancellc.com/revenue">
+<meta property="og:image" content="https://www.integralsurveillancellc.com/images/work-monitor-cabinet.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/png" href="/images/favicon-64.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css?v=2">
+<style>.skip{position:absolute;left:-9999px;top:8px;z-index:100;background:#fff;padding:10px 14px;border-radius:8px}.skip:focus{left:12px}</style>
 </head>
 <body>
-
-<nav>
-  <a href="/" class="nav-logo">
-    <div class="nav-logo-icon"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
-    <div><div class="nav-brand">Integral Surveillance</div><div class="nav-brand-sub">Solutions LLC</div></div>
-  </a>
-  <div class="nav-links">
-    <a href="/valet">Integral Valet</a>
-    <a href="/revenue" class="active">Integral Revenue</a>
-    <a href="/#contact">Contact</a>
-    <a href="https://revenue.integralsurveillancellc.com" class="nav-cta">Sign in</a>
-  </div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap hdr">
+<a class="brand" href="/" aria-label="Integral Surveillance Solutions, home"><img src="/images/logo-mark-160.png" width="40" height="40" alt=""><span><span class="brand-name">INTEGRAL SURVEILLANCE</span><span class="brand-sub">SOLUTIONS LLC</span></span></a>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
+<nav id="site-nav" class="site-nav" aria-label="Main">
+<div class="dd"><button class="dd-btn current" type="button" aria-expanded="false" aria-controls="dd-services">Services <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+<div class="dd-panel" id="dd-services"><div class="dd-inner"><a class="dd-item" href="/cameras"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11a2 2 0 0 1 2 2v.5l4-2.5v10l-4-2.5V15a2 2 0 0 1-2 2H3z"></path><circle cx="8.5" cy="12" r="2"></circle></svg></span><span><strong>Security Cameras</strong><small>Cameras, plate readers, face recognition, people counting and object tracking</small></span></a><a class="dd-item" href="/networks"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="5" rx="1"></rect><rect x="2.5" y="16.5" width="6" height="5" rx="1"></rect><rect x="15.5" y="16.5" width="6" height="5" rx="1"></rect><path d="M12 7.5v4M5.5 16.5v-2.5h13v2.5"></path></svg></span><span><strong>Networks &amp; Audio</strong><small>Network installation, network security and audio</small></span></a><a class="dd-item" href="/revenue" aria-current="page"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"></rect><path d="M9 17V7h4a3 3 0 0 1 0 6H9"></path></svg></span><span><strong>Parking Software</strong><small>Integral Revenue: tickets, card payments and nightly reports</small></span></a><a class="dd-item" href="/websites"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="2"></rect><path d="M2.5 9h19"></path><path d="M6 6.5h.01M8.5 6.5h.01"></path></svg></span><span><strong>Websites</strong><small>Fast, mobile-friendly websites for local businesses</small></span></a></div></div></div>
+<a href="/work">Our Work</a>
+<a href="/about">About</a>
+<a href="/contact">Contact</a>
+<span class="nav-extra"><a class="b b-line b-sm" href="https://revenue.integralsurveillancellc.com">Sign in</a><a class="b b-gold b-sm" href="/contact">Get a quote</a></span>
 </nav>
-
-<section class="hero">
-  <div class="hero-eyebrow">
-    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
-    Integral Revenue
-  </div>
-  <h1>Revenue tracking built<br/><em>for garages</em></h1>
-  <p class="hero-desc">Process card payments, manage parking tickets, validate vouchers, and receive automated nightly revenue reports — all from a secure web platform your team can access anywhere.</p>
-  <div class="hero-actions">
-    <a href="https://revenue.integralsurveillancellc.com" class="btn-gold">Sign in to Revenue</a>
-    <a href="/#contact" class="btn-outline">Request a demo</a>
-  </div>
-</section>
-
-<section class="features">
-  <div class="section-eyebrow">Features</div>
-  <h2 class="section-title">Built for how garages work</h2>
-  <div class="features-grid">
-    <div class="feat-card">
-      <div class="feat-icon"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg></div>
-      <h4>QR ticket check-in</h4>
-      <p>Scan vehicle QR codes for fast, accurate check-in. Handheld scanner support for high-volume garages.</p>
-    </div>
-    <div class="feat-card">
-      <div class="feat-icon"><svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div>
-      <h4>Card terminal payments</h4>
-      <p>Integrated credit card terminal. Staff tap Charge — the terminal activates and processes the payment automatically. No app switching needed.</p>
-    </div>
-    <div class="feat-card">
-      <div class="feat-icon"><svg viewBox="0 0 24 24"><path d="M20 12V22H4V12"/><path d="M22 7H2v5h20V7z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 010-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 000-5C13 2 12 7 12 7z"/></svg></div>
-      <h4>N/C voucher validation</h4>
-      <p>Managers print vouchers with QR codes. Staff scan and photograph them at checkout. Used or invalid vouchers are rejected automatically.</p>
-    </div>
-    <div class="feat-card">
-      <div class="feat-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/></svg></div>
-      <h4>Shift reports</h4>
-      <p>Employees submit daily shift totals broken down by payment method — cash, card, coupon, N/C, and more.</p>
-    </div>
-    <div class="feat-card">
-      <div class="feat-icon"><svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
-      <h4>Live active tickets</h4>
-      <p>See all parked vehicles in real time. Expand any ticket to view vehicle photos, damage documentation, and parking details.</p>
-    </div>
-    <div class="feat-card">
-      <div class="feat-icon"><svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg></div>
-      <h4>Damage documentation</h4>
-      <p>Photograph pre-existing vehicle damage at check-in with automatic timestamps. Multiple photos supported per ticket.</p>
-    </div>
-    <div class="feat-card">
-      <div class="feat-icon"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.5a19.79 19.79 0 01-3.07-8.67A2 2 0 012 .82h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></div>
-      <h4>SMS ticket confirmation</h4>
-      <p>Send customers a text with their ticket number, vehicle description, and check-in time — directly from the check-in screen.</p>
-    </div>
-    <div class="feat-card">
-      <div class="feat-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></div>
-      <h4>Multi-garage admin</h4>
-      <p>One admin account manages multiple garages. Each has its own employees, vouchers, and branding — fully isolated.</p>
-    </div>
-    <div class="feat-card">
-      <div class="feat-icon"><svg viewBox="0 0 24 24"><polyline points="22 17 13.5 8.5 8.5 13.5 2 7"/><polyline points="16 17 22 17 22 11"/></svg></div>
-      <h4>Ticket history and export</h4>
-      <p>Full searchable ticket history with date range filters. Export to CSV for accounting or audit purposes.</p>
-    </div>
-  </div>
-</section>
-
-<section class="report-section">
-  <div class="report-inner">
-    <div>
-      <div class="section-eyebrow">Automated reports</div>
-      <h2 class="section-title">Nightly reports, delivered</h2>
-      <p class="report-desc">Every night at 11:55pm, each client receives a branded revenue report for their garage — covering all payment types, shift summaries, and ticket counts. No manual work required.</p>
-      <ul class="report-list">
-        <li><div class="report-check"><svg viewBox="0 0 10 10"><polyline points="2,5 4,7.5 8,2.5"/></svg></div>Delivered automatically — no manual export</li>
-        <li><div class="report-check"><svg viewBox="0 0 10 10"><polyline points="2,5 4,7.5 8,2.5"/></svg></div>PDF and spreadsheet formats included</li>
-        <li><div class="report-check"><svg viewBox="0 0 10 10"><polyline points="2,5 4,7.5 8,2.5"/></svg></div>Branded with the client's own logo</li>
-        <li><div class="report-check"><svg viewBox="0 0 10 10"><polyline points="2,5 4,7.5 8,2.5"/></svg></div>Scoped per garage — each client sees only their data</li>
-      </ul>
-    </div>
-    <div class="report-visual">
-      <div style="font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-bottom:16px;">Today's revenue breakdown</div>
-      <div class="report-bar-row"><div class="report-bar-label">Cash</div><div class="report-bar-track"><div class="report-bar-fill" style="width:45%"></div></div><div class="report-bar-val">$1,720</div></div>
-      <div class="report-bar-row"><div class="report-bar-label">Credit card</div><div class="report-bar-track"><div class="report-bar-fill" style="width:78%"></div></div><div class="report-bar-val">$2,980</div></div>
-      <div class="report-bar-row"><div class="report-bar-label">Coupon</div><div class="report-bar-track"><div class="report-bar-fill" style="width:20%"></div></div><div class="report-bar-val">$760</div></div>
-      <div class="report-bar-row"><div class="report-bar-label">N/C</div><div class="report-bar-track"><div class="report-bar-fill" style="width:8%"></div></div><div class="report-bar-val">$0</div></div>
-      <div style="border-top:1px solid rgba(255,255,255,0.08);padding-top:16px;margin-top:4px;display:flex;justify-content:space-between;align-items:center;">
-        <span style="font-size:13px;color:rgba(255,255,255,0.4);">Gross total</span>
-        <span style="font-family:'Oswald',sans-serif;font-size:24px;font-weight:700;color:var(--gold-light);">$5,460</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="cta">
-  <h2>Start tracking revenue<br/>the right way</h2>
-  <p>We configure your garages, onboard your staff, and have you live within 48 hours.</p>
-  <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
-    <a href="mailto:info@integralsurveillancellc.com" class="btn-white">Contact us</a>
-    <a href="https://revenue.integralsurveillancellc.com" class="btn-outline-white">Sign in to Revenue</a>
-  </div>
-</section>
-
-<footer>
-  <div class="footer-brand-text">Integral Surveillance Solutions LLC</div>
-  <div class="footer-links">
-    <a href="/">Home</a>
-    <a href="/valet">Integral Valet</a>
-    <a href="/revenue">Integral Revenue</a>
-    <a href="/privacy">Privacy</a>
-    <a href="/terms">Terms</a>
-  </div>
-  <div class="footer-copy">&copy; 2026 Integral Surveillance Solutions LLC</div>
+<div class="site-cta"><a class="b b-line b-sm" href="https://revenue.integralsurveillancellc.com">Sign in</a><a class="b b-gold b-sm" href="/contact">Get a quote</a></div>
+</div>
+</header>
+<main id="main">
+<section class="page-hero"><div class="wrap split">
+<div class="stack gap-20"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span>Parking Software</span></nav><span class="eyebrow">Parking software · Integral Revenue</span><h1 class="h1">Every ticket, payment and voucher, accounted for.</h1><p class="lead">Process card payments, manage parking tickets, validate vouchers and receive automated nightly revenue reports, all from a secure web platform your team can use anywhere.</p><div class="actions" style="padding-top:6px"><a class="b b-gold" href="/contact">Book a demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></a><a class="b b-line" href="https://revenue.integralsurveillancellc.com">Sign in to Revenue</a></div></div>
+<div><div class="ui" aria-label="Example nightly report"><div class="ui-head"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4z"></path><path d="M8 15l3-3 2 2 3-4"></path></svg></span><span>Tonight’s report</span><span class="small" style="margin-left:auto">Sample · 11:55 PM</span></div><div class="ui-row"><span>Cash</span><span class="mono" style="font-weight:600">$1,720</span></div><div class="ui-row"><span>Credit card</span><span class="mono" style="font-weight:600">$2,980</span></div><div class="ui-row"><span>Coupon</span><span class="mono" style="font-weight:600">$760</span></div><div class="ui-row"><span>N/C</span><span class="mono" style="font-weight:600">$0</span></div><div class="ui-row" style="background:var(--soft)"><span style="font-weight:700;color:var(--navy)">Gross total</span><span class="mono" style="font-weight:700">$5,460</span></div></div></div>
+</div></section>
+<section class="section"><div class="wrap stack gap-44">
+<div class="stack gap-16 head"><span class="eyebrow">Features</span><h2 class="h2">Built for how garages work.</h2></div>
+<div class="grid g3"><div class="card"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><path d="M14 14h3v3M21 14v.01M14 21h7v-4"></path></svg></span><h3 class="h4">QR ticket check-in</h3><p class="text">Scan vehicle QR codes for fast, accurate check-in, with handheld scanner support for busy garages.</p></div><div class="card"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"></rect><path d="M3 10h18"></path><path d="M7 15h4"></path></svg></span><h3 class="h4">Card terminal payments</h3><p class="text">Staff tap Charge and the card terminal processes the payment. No app switching needed.</p></div><div class="card"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 0 0 0 4v0a2 2 0 0 1 0 4v3h18v-3a2 2 0 0 1 0-4 2 2 0 0 0 0-4V5H3z" transform="translate(0 -1)"></path><path d="M9 6v12" stroke-dasharray="2 2"></path></svg></span><h3 class="h4">No-charge voucher validation</h3><p class="text">Managers print vouchers with QR codes. Staff scan and photograph them at checkout, and used or invalid vouchers are rejected automatically.</p></div><div class="card"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4z"></path><path d="M8 15l3-3 2 2 3-4"></path></svg></span><h3 class="h4">Shift reports</h3><p class="text">Employees submit daily shift totals broken down by payment type: cash, card, coupon, N/C and more.</p></div><div class="card"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"></path><path d="M3 13l9 5 9-5"></path></svg></span><h3 class="h4">Live active tickets</h3><p class="text">See every parked vehicle in real time, with photos, damage notes and parking details.</p></div><div class="card"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="15" rx="2"></rect><circle cx="12" cy="12.5" r="3.5"></circle><path d="M8 5l1.5-2h5L16 5"></path></svg></span><h3 class="h4">Damage documentation</h3><p class="text">Photograph existing vehicle damage at check-in, with automatic timestamps.</p></div><div class="card"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg></span><h3 class="h4">Text-message ticket receipts</h3><p class="text">Send customers a text with their ticket number, vehicle description and check-in time.</p></div><div class="card"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1"></rect><path d="M9 7h1M14 7h1M9 11h1M14 11h1M9 15h1M14 15h1"></path></svg></span><h3 class="h4">Multi-garage admin</h3><p class="text">One admin account manages several garages, each with its own employees, vouchers and branding.</p></div><div class="card"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><path d="M3 3v5h5M12 7v5l3 2"></path></svg></span><h3 class="h4">Ticket history &amp; export</h3><p class="text">Searchable ticket history with date filters, and CSV export for accounting.</p></div></div>
+</div></section>
+<section class="section band-white"><div class="wrap split">
+<div class="stack gap-20"><span class="eyebrow">Automated reports</span><h2 class="h2">Tonight’s report, at 11:55 PM.</h2><p class="lead">Every night, each client receives a branded revenue report for their garage, covering every payment type, shift summaries and ticket counts. No manual work.</p>
+<ul class="checks"><li>Delivered automatically, no manual export</li><li>PDF and spreadsheet formats</li><li>Branded with your own logo</li><li>Each client sees only their own garage</li></ul></div>
+<div><ol class="steps" style="grid-template-columns:1fr">
+<li><span class="step-n">01 · CHECK-IN</span><h3 class="h4">Scan the QR ticket</h3><p class="text">Staff check the car in with a QR ticket, and the customer gets a text confirmation.</p></li>
+<li><span class="step-n">02 · CHECKOUT</span><h3 class="h4">Pay at the booth</h3><p class="text">Card payment on the terminal, or a no-charge voucher validated with a photo.</p></li>
+<li><span class="step-n">03 · REPORT</span><h3 class="h4">Tonight’s report</h3><p class="text">Every ticket, payment and voucher, in one report branded with your logo.</p></li>
+</ol></div>
+</div></section>
+<section class="section band-tint"><div class="wrap stack gap-44">
+<div class="stack gap-16 head"><span class="eyebrow">How it works</span><h2 class="h2">Live in 48 hours. We do the setup.</h2></div>
+<ol class="steps">
+<li><span class="step-n">STEP 1</span><h3 class="h4">We configure your garage</h3><p class="text">Garages, staff accounts, rates and your branding. No technical work on your side.</p></li>
+<li><span class="step-n">STEP 2</span><h3 class="h4">Your team signs in</h3><p class="text">On the garage screen, a phone or any browser. Each role sees exactly what it needs.</p></li>
+<li><span class="step-n">STEP 3</span><h3 class="h4">Reports arrive nightly</h3><p class="text">At 11:55 PM every night, a report branded with your logo lands in your inbox.</p></li>
+</ol>
+</div></section>
+<section class="section-sm"><div class="wrap">
+<div class="cta-card">
+<div class="stack gap-12"><h2 class="h2">See Integral Revenue in action.</h2><p class="lead">Call or email us to book a demo. We configure your garages, set up your staff and have you live within 48 hours.</p></div>
+<div class="actions"><a class="b b-gold" href="tel:+17734436694"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.5 2.7.6A2 2 0 0 1 22 16.9z"></path></svg>Call 773-443-6694</a><a class="b b-line" href="mailto:info@integralsurveillancellc.com?subject=Quote%20request"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg>Email us</a></div>
+</div></div></section>
+</main>
+<footer class="site-footer">
+<div class="wrap foot">
+<div class="foot-brand">
+<a class="brand" href="/"><img src="/images/logo-mark-160.png" width="40" height="40" alt="" loading="lazy"><span class="brand-name">INTEGRAL SURVEILLANCE SOLUTIONS</span></a>
+<span style="font-size:14px;line-height:1.6;max-width:340px">Camera, network and audio installation, parking software and websites for residential, commercial and warehouse properties.</span>
+<span style="font-size:14px;line-height:1.7"><a href="tel:+17734436694" style="color:var(--navy);font-weight:600">773-443-6694</a><br><a href="mailto:info@integralsurveillancellc.com">info@integralsurveillancellc.com</a><br>Niles, IL 60714</span>
+</div>
+<div class="foot-col"><strong>SERVICES</strong><a href="/cameras">Security Cameras</a><a href="/networks">Networks &amp; Audio</a><a href="/revenue">Parking Software</a><a href="/websites">Websites</a></div>
+<div class="foot-col"><strong>COMPANY</strong><a href="/work">Our Work</a><a href="/about">About</a><a href="/contact">Contact</a></div>
+<div class="foot-col"><strong>SIGN IN</strong><a href="https://revenue.integralsurveillancellc.com">Revenue portal</a></div>
+<div class="foot-col"><strong>LEGAL</strong><a href="/privacy">Privacy policy</a><a href="/terms">Terms of service</a><a href="/sms-consent">SMS policy</a></div>
+</div>
+<div class="wrap"><div class="foot-bottom"><span>&copy; 2026 Integral Surveillance Solutions LLC. All rights reserved.</span><span>Serving Chicagoland from Niles, IL</span></div></div>
 </footer>
-
+<script>
+(function(){
+var b=document.querySelector('.menu-btn'),n=document.getElementById('site-nav');
+function setNav(o){if(!n)return;n.classList.toggle('open',o);b&&b.setAttribute('aria-expanded',o?'true':'false');}
+b&&b.addEventListener('click',function(){setNav(!n.classList.contains('open'));});
+var dd=document.querySelector('.dd'),db=dd&&dd.querySelector('.dd-btn');
+function setDd(o){if(!dd)return;dd.classList.toggle('open',o);db.setAttribute('aria-expanded',o?'true':'false');}
+db&&db.addEventListener('click',function(e){e.stopPropagation();setDd(!dd.classList.contains('open'));});
+document.addEventListener('click',function(e){if(dd&&!dd.contains(e.target))setDd(false);});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){setDd(false);setNav(false);}});
+n&&n.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(a){setNav(false);setDd(false);}});
+})();
+</script>
 </body>
 </html>
