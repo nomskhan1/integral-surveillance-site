@@ -140,6 +140,25 @@ figcaption strong{color:var(--navy)}
 .copy-btn:hover{background:var(--soft)}
 .copy-btn svg,.copy-btn-lg svg{width:16px;height:16px}
 
+/* contact form */
+.contact-layout{display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start}
+.contact-layout>form{flex:1 1 560px;min-width:0}
+.contact-side{flex:1 1 320px;min-width:0}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px;position:relative}
+.form-grid label{display:flex;flex-direction:column;gap:8px;font-size:14px;font-weight:600;color:var(--navy)}
+.form-grid .full{grid-column:1/-1}
+.form-grid input,.form-grid select,.form-grid textarea{width:100%;border:1px solid var(--line2);border-radius:10px;padding:13px 14px;font-size:16px;font-weight:400;background:#FFFFFF;color:var(--navy)}
+.form-grid textarea{resize:vertical;min-height:140px;line-height:1.5}
+.form-grid input:focus,.form-grid select:focus,.form-grid textarea:focus{outline:3px solid #93B4F5;outline-offset:1px;border-color:var(--blue)}
+.req{color:var(--blue)}
+.hp{position:absolute!important;left:-10000px!important;top:auto;width:1px;height:1px;overflow:hidden}
+.form-status{padding:14px 16px;border-radius:12px;font-size:15px;line-height:1.5}
+.form-status.err{background:#FEF2F2;border:1px solid #FECACA;color:#991B1B}
+.form-status a{text-decoration:underline}
+button[disabled]{opacity:.7;cursor:progress}
+.form-done{display:flex;flex-direction:column;gap:14px;align-items:flex-start;padding:12px 0}
+.icon-ok{background:#DCFCE7;color:#166534}
+
 /* footer */
 .site-footer{background:#FFFFFF;border-top:1px solid var(--line);color:var(--muted)}
 .foot{display:flex;flex-wrap:wrap;gap:48px;padding-top:64px;padding-bottom:40px}
