@@ -231,13 +231,13 @@ export function start(host, canvas, opts) {
   const labels = [...host.querySelectorAll('[data-anchor]')].map((el) => ({ el, a: anchors[el.dataset.anchor] }));
 
   // ---------- layout
-  let w = 0, h = 0, wide = true, dist = 50;
+  let w = 0, h = 0, wide = true, dist = 50, quality = 1;
   const look = new Vector3();
   function size() {
     w = canvas.clientWidth; h = canvas.clientHeight;
     if (!w || !h) return;
     wide = w > 960;
-    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, wide ? 1.75 : 1.5));
+    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, wide ? 1.75 : 1.5) * quality);
     renderer.setSize(w, h, false);
     cam.aspect = w / h;
     dist = wide ? 55 : 58;
@@ -335,16 +335,25 @@ export function start(host, canvas, opts) {
     }
   }
 
-  let t = opts.time || 8.2, last = 0, raf = 0, onScreen = true, paused = !!opts.paused;
+  let t = opts.time || 8.2, last = 0, raf = 0, onScreen = true, paused = !!opts.paused, frames = 0, since = 0, slow = 0, gaveUp = false;
   const tick = (now) => {
     const dt = Math.min(0.05, (now - last) / 1000 || 0.016);
+    // slow device: draw with less detail, and if that is not enough keep the still picture
+    if (++frames === 45) {
+      const ms = (now - since) / frames;
+      frames = 0; since = now;
+      if (ms > 42 && ++slow > 1) {
+        slow = 0;
+        if (quality > 0.6) { quality -= 0.2; size(); } else if (ms > 70) { gaveUp = true; raf = 0; frame(t, 0); return; }
+      } else if (ms <= 42) slow = 0;
+    }
     last = now; t += dt;
     frame(t, dt);
     raf = requestAnimationFrame(tick);
   };
   const sync = () => {
-    const run = !still && !paused && onScreen && !document.hidden;
-    if (run && !raf) { last = performance.now(); raf = requestAnimationFrame(tick); }
+    const run = !still && !gaveUp && !paused && onScreen && !document.hidden;
+    if (run && !raf) { last = since = performance.now(); frames = 0; raf = requestAnimationFrame(tick); }
     if (!run && raf) { cancelAnimationFrame(raf); raf = 0; }
   };
   size();

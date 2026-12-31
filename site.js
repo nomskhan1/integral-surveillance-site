@@ -15,7 +15,7 @@ if(sw&&!reduce){sw.hidden=false;label();sw.addEventListener('click',function(){s
 var host=document.querySelector('.hero3d'),cv=host&&host.querySelector('canvas');
 if(cv){
   var saver=navigator.connection&&navigator.connection.saveData;
-  var go=function(){import('/hero-scene.js?v=1').then(function(m){var s=m.start(host,cv,{still:reduce,paused:still});watch.push(function(p){s.pause(p);});}).catch(function(){});};
+  var go=function(){import('/hero-scene.js?v=2').then(function(m){var s=m.start(host,cv,{still:reduce,paused:still});watch.push(function(p){s.pause(p);});}).catch(function(){});};
   if(!saver){if(document.readyState==='complete')setTimeout(go,50);else addEventListener('load',function(){setTimeout(go,50);});}
 }
 
