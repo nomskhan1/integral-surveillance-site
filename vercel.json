@@ -43,6 +43,10 @@
     {
       "source": "/contact",
       "destination": "/contact.html"
+    },
+    {
+      "source": "/access-control",
+      "destination": "/access-control.html"
     }
   ]
 }
