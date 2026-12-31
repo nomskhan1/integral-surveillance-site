@@ -5,7 +5,7 @@
 const SERVICES = {
   cameras: 'Security cameras',
   access: 'Access control',
-  networks: 'Networks & Wi-Fi',
+  networks: 'IT, firewalls & Wi-Fi',
   audio: 'Audio',
   parking: 'Parking software',
   website: 'Website',
